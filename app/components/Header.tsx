@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function Header() {
   return (
     <header>
-      <div className="bg-navy">
+      <div className="bg-[#0F1940]">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/">
             <Image src="/logo.svg" alt="DEV" width={95} height={24} />
