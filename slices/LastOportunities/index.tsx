@@ -18,7 +18,7 @@ const LastOportunities: FC<LastOportunitiesProps> = async ({ slice }) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="mx-auto max-w-6xl px-6 py-16"
+      className="w-full"
     >
       <h2 className="mb-8 text-2xl font-bold text-zinc-900 dark:text-white">
         {slice.primary.title}
@@ -27,7 +27,7 @@ const LastOportunities: FC<LastOportunitiesProps> = async ({ slice }) => {
         {jobOpenings.map((job) => (
           <Link
             key={job.id}
-            href={`/opportunities/${job.uid}`}
+            href={`/jobs/${job.uid}`}
             className="rounded-lg border border-zinc-200 p-6 transition-shadow hover:shadow-md dark:border-zinc-800"
           >
             <h3 className="mb-2 text-lg font-semibold text-zinc-900 dark:text-white">
