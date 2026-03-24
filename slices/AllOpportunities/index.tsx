@@ -75,10 +75,10 @@ const AllOpportunities: FC<AllOpportunitiesProps> = ({ slice, context }) => {
             <button
               key={tech}
               onClick={() => toggleTech(tech)}
-              className={`rounded border px-4 py-1.5 text-sm font-medium transition-colors ${
+              className={`border px-4 py-1.5 text-sm font-medium transition-colors ${
                 selectedTechs.includes(tech)
                   ? "border-blue bg-blue text-white"
-                  : "border-zinc-300 bg-white text-zinc-700 hover:border-blue hover:text-blue"
+                  : "border-blue bg-white text-blue hover:bg-blue hover:text-white"
               }`}
             >
               {tech}
