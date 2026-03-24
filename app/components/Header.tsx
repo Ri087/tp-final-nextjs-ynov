@@ -14,7 +14,7 @@ export default function Header() {
           </Link>
         </nav>
       </div>
-      <div className="h-1 bg-blue" />
+      <div className="h-1.5 bg-blue" />
     </header>
   );
 }
