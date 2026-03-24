@@ -4,6 +4,8 @@ import { FC, useState, useMemo } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import Link from "next/link";
+import JobCard from "@/app/components/JobCard";
+import SectionTitle from "@/app/components/SectionTitle";
 
 type JobOpening = {
   id: string;
@@ -21,6 +23,11 @@ type AllOpportunitiesProps = SliceComponentProps<Content.AllOpportunitiesSlice> 
     jobOpenings: JobOpening[];
   };
 };
+
+function getDescription(description: unknown): string {
+  if (!Array.isArray(description)) return "";
+  return description.map((block: { text?: string }) => block.text || "").join(" ");
+}
 
 const AllOpportunities: FC<AllOpportunitiesProps> = ({ slice, context }) => {
   const jobOpenings = context?.jobOpenings ?? [];
@@ -57,20 +64,21 @@ const AllOpportunities: FC<AllOpportunitiesProps> = ({ slice, context }) => {
       data-slice-variation={slice.variation}
       className="w-full"
     >
-      <h2 className="mb-8 text-2xl font-bold text-zinc-900 dark:text-white">
-        {slice.primary.title}
-      </h2>
+      <SectionTitle
+        title={slice.primary.title || "Offres d'emploi"}
+        count={filteredJobs.length}
+      />
 
       {allTechnologies.length > 0 && (
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-2">
           {allTechnologies.map((tech) => (
             <button
               key={tech}
               onClick={() => toggleTech(tech)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              className={`rounded border px-4 py-1.5 text-sm font-medium transition-colors ${
                 selectedTechs.includes(tech)
-                  ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                  ? "border-blue bg-blue text-white"
+                  : "border-zinc-300 bg-white text-zinc-700 hover:border-blue hover:text-blue"
               }`}
             >
               {tech}
@@ -79,39 +87,21 @@ const AllOpportunities: FC<AllOpportunitiesProps> = ({ slice, context }) => {
         </div>
       )}
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filteredJobs.map((job) => (
-          <Link
+          <JobCard
             key={job.id}
-            href={`/jobs/${job.uid}`}
-            className="rounded-lg border border-zinc-200 p-6 transition-shadow hover:shadow-md dark:border-zinc-800"
-          >
-            <h3 className="mb-2 text-lg font-semibold text-zinc-900 dark:text-white">
-              {job.data.title}
-            </h3>
-            {job.data.date && (
-              <p className="mb-3 text-sm text-zinc-500">
-                {new Date(job.data.date).toLocaleDateString("fr-FR")}
-              </p>
-            )}
-            {job.data.technologies && job.data.technologies.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {job.data.technologies.map((item, i) => (
-                  <span
-                    key={i}
-                    className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                  >
-                    {item.technology}
-                  </span>
-                ))}
-              </div>
-            )}
-          </Link>
+            uid={job.uid}
+            title={job.data.title}
+            date={job.data.date}
+            technologies={job.data.technologies ?? []}
+            description={getDescription(job.data.description)}
+          />
         ))}
       </div>
 
       {filteredJobs.length === 0 && (
-        <p className="text-center text-zinc-500">Aucune opportunité trouvée.</p>
+        <p className="mt-8 text-center text-zinc-500">Aucune opportunité trouvée.</p>
       )}
     </section>
   );

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "JobBoard",
+  title: "DEV - JobBoard",
   description: "Trouvez votre prochaine opportunité",
 };
 
@@ -29,7 +29,7 @@ export default function RootLayout({
       lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-cream">
         <Header />
         <main className="flex-1 mx-auto w-full max-w-7xl px-6 flex flex-col gap-y-10 py-10">
           {children}

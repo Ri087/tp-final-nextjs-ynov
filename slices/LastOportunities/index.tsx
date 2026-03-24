@@ -2,10 +2,18 @@ import { FC } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import { createClient } from "@/prismicio";
+import Image from "next/image";
 import Link from "next/link";
+import JobCard from "@/app/components/JobCard";
+import SectionTitle from "@/app/components/SectionTitle";
 
 export type LastOportunitiesProps =
   SliceComponentProps<Content.LastOportunitiesSlice>;
+
+function getDescription(description: unknown): string {
+  if (!Array.isArray(description)) return "";
+  return description.map((block: { text?: string }) => block.text || "").join(" ");
+}
 
 const LastOportunities: FC<LastOportunitiesProps> = async ({ slice }) => {
   const client = createClient();
@@ -20,38 +28,41 @@ const LastOportunities: FC<LastOportunitiesProps> = async ({ slice }) => {
       data-slice-variation={slice.variation}
       className="w-full"
     >
-      <h2 className="mb-8 text-2xl font-bold text-zinc-900 dark:text-white">
-        {slice.primary.title}
-      </h2>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="-mx-6 -mt-10">
+        <Image
+          src="/banner-home.png"
+          alt="Banner"
+          width={1200}
+          height={300}
+          className="h-48 w-full object-cover md:h-64"
+          priority
+        />
+      </div>
+
+      <div className="mt-10">
+        <SectionTitle title={slice.primary.title || "Nos dernières opportunités"} />
+      </div>
+
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {jobOpenings.map((job) => (
-          <Link
+          <JobCard
             key={job.id}
-            href={`/jobs/${job.uid}`}
-            className="rounded-lg border border-zinc-200 p-6 transition-shadow hover:shadow-md dark:border-zinc-800"
-          >
-            <h3 className="mb-2 text-lg font-semibold text-zinc-900 dark:text-white">
-              {job.data.title}
-            </h3>
-            {job.data.date && (
-              <p className="mb-3 text-sm text-zinc-500">
-                {new Date(job.data.date).toLocaleDateString("fr-FR")}
-              </p>
-            )}
-            {job.data.technologies && job.data.technologies.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {job.data.technologies.map((item, i) => (
-                  <span
-                    key={i}
-                    className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                  >
-                    {item.technology}
-                  </span>
-                ))}
-              </div>
-            )}
-          </Link>
+            uid={job.uid!}
+            title={job.data.title}
+            date={job.data.date}
+            technologies={job.data.technologies ?? []}
+            description={getDescription(job.data.description)}
+          />
         ))}
+      </div>
+
+      <div className="mt-8 flex justify-center">
+        <Link
+          href="/jobs"
+          className="rounded bg-blue px-6 py-2.5 text-sm font-medium italic text-white transition-colors hover:bg-blue/90"
+        >
+          Voir toutes les offres
+        </Link>
       </div>
     </section>
   );
