@@ -3,6 +3,9 @@
 import dynamic from "next/dynamic";
 
 export const components = {
-  last_oportunities: dynamic(() => import("./LastOportunities")),
   all_opportunities: dynamic(() => import("./AllOpportunities")),
+  last_oportunities: dynamic(() => import("./LastOportunities")),
+  profile_opotunities_and_saves: dynamic(
+    () => import("./ProfileOpotunitiesAndSaves"),
+  ),
 };

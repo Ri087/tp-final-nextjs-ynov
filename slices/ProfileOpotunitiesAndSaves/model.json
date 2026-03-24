@@ -1,0 +1,40 @@
+{
+  "id": "profile_opotunities_and_saves",
+  "type": "SharedSlice",
+  "name": "ProfileOpotunitiesAndSaves",
+  "description": "ProfileOpotunitiesAndSaves",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "title",
+            "placeholder": ""
+          }
+        },
+        "save_jobs": {
+          "type": "Text",
+          "config": {
+            "label": "save jobs",
+            "placeholder": ""
+          }
+        },
+        "application_text": {
+          "type": "Text",
+          "config": {
+            "label": "application text",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

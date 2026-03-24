@@ -69,7 +69,180 @@ type ContentRelationshipFieldWithData<
   >;
 }[Exclude<TCustomType[number], string>["id"]];
 
-interface JobOpeningDocumentData {}
+/**
+ * Content for application documents
+ */
+interface ApplicationDocumentData {
+  /**
+   * text field in *application*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: application.text
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+
+  /**
+   * linked job field in *application*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: application.linked_job
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+   */
+  linked_job: ContentRelationshipFieldWithData<
+    [
+      {
+        id: "job_opening";
+        fields: [
+          "title",
+          "date",
+          { id: "technologies"; fields: ["technology"] },
+          "description",
+        ];
+      },
+    ]
+  >;
+}
+
+/**
+ * application document from Prismic
+ *
+ * - **API ID**: `application`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ApplicationDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<ApplicationDocumentData>,
+    "application",
+    Lang
+  >;
+
+type HomepageDocumentDataSlicesSlice = LastOportunitiesSlice;
+
+/**
+ * Content for homepage documents
+ */
+interface HomepageDocumentData {
+  /**
+   * Slice Zone field in *homepage*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: homepage.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<HomepageDocumentDataSlicesSlice>; /**
+   * Meta Title field in *homepage*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: homepage.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *homepage*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: homepage.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+}
+
+/**
+ * homepage document from Prismic
+ *
+ * - **API ID**: `homepage`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type HomepageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<HomepageDocumentData>,
+    "homepage",
+    Lang
+  >;
+
+/**
+ * Item in *job opening → Technologies*
+ */
+export interface JobOpeningDocumentDataTechnologiesItem {
+  /**
+   * Technologie field in *job opening → Technologies*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: job_opening.technologies[].technology
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  technology: prismic.KeyTextField;
+}
+
+/**
+ * Content for job opening documents
+ */
+interface JobOpeningDocumentData {
+  /**
+   * Titre field in *job opening*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: job_opening.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Date field in *job opening*
+   *
+   * - **Field Type**: Date
+   * - **Placeholder**: *None*
+   * - **API ID Path**: job_opening.date
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/date
+   */
+  date: prismic.DateField;
+
+  /**
+   * Technologies field in *job opening*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: job_opening.technologies[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  technologies: prismic.GroupField<
+    Simplify<JobOpeningDocumentDataTechnologiesItem>
+  >;
+
+  /**
+   * Description field in *job opening*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: job_opening.description
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+}
 
 /**
  * job opening document from Prismic
@@ -87,7 +260,10 @@ export type JobOpeningDocument<Lang extends string = string> =
     Lang
   >;
 
-type PageDocumentDataSlicesSlice = never;
+type PageDocumentDataSlicesSlice =
+  | ProfileOpotunitiesAndSavesSlice
+  | LastOportunitiesSlice
+  | AllOpportunitiesSlice;
 
 /**
  * Content for page documents
@@ -148,7 +324,56 @@ interface PageDocumentData {
 export type PageDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
-export type AllDocumentTypes = JobOpeningDocument | PageDocument;
+export type AllDocumentTypes =
+  | ApplicationDocument
+  | HomepageDocument
+  | JobOpeningDocument
+  | PageDocument;
+
+/**
+ * Primary content in *AllOpportunities → Default → Primary*
+ */
+export interface AllOpportunitiesSliceDefaultPrimary {
+  /**
+   * Titre field in *AllOpportunities → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: all_opportunities.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for AllOpportunities Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AllOpportunitiesSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<AllOpportunitiesSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *AllOpportunities*
+ */
+type AllOpportunitiesSliceVariation = AllOpportunitiesSliceDefault;
+
+/**
+ * AllOpportunities Shared Slice
+ *
+ * - **API ID**: `all_opportunities`
+ * - **Description**: AllOpportunities
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AllOpportunitiesSlice = prismic.SharedSlice<
+  "all_opportunities",
+  AllOpportunitiesSliceVariation
+>;
 
 /**
  * Primary content in *LastOportunities → Default → Primary*
@@ -195,6 +420,73 @@ export type LastOportunitiesSlice = prismic.SharedSlice<
   LastOportunitiesSliceVariation
 >;
 
+/**
+ * Primary content in *ProfileOpotunitiesAndSaves → Default → Primary*
+ */
+export interface ProfileOpotunitiesAndSavesSliceDefaultPrimary {
+  /**
+   * title field in *ProfileOpotunitiesAndSaves → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: profile_opotunities_and_saves.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * save jobs field in *ProfileOpotunitiesAndSaves → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: profile_opotunities_and_saves.default.primary.save_jobs
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  save_jobs: prismic.KeyTextField;
+
+  /**
+   * application text field in *ProfileOpotunitiesAndSaves → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: profile_opotunities_and_saves.default.primary.application_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  application_text: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for ProfileOpotunitiesAndSaves Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProfileOpotunitiesAndSavesSliceDefault =
+  prismic.SharedSliceVariation<
+    "default",
+    Simplify<ProfileOpotunitiesAndSavesSliceDefaultPrimary>,
+    never
+  >;
+
+/**
+ * Slice variation for *ProfileOpotunitiesAndSaves*
+ */
+type ProfileOpotunitiesAndSavesSliceVariation =
+  ProfileOpotunitiesAndSavesSliceDefault;
+
+/**
+ * ProfileOpotunitiesAndSaves Shared Slice
+ *
+ * - **API ID**: `profile_opotunities_and_saves`
+ * - **Description**: ProfileOpotunitiesAndSaves
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProfileOpotunitiesAndSavesSlice = prismic.SharedSlice<
+  "profile_opotunities_and_saves",
+  ProfileOpotunitiesAndSavesSliceVariation
+>;
+
 declare module "@prismicio/client" {
   interface CreateClient {
     (
@@ -216,16 +508,30 @@ declare module "@prismicio/client" {
 
   namespace Content {
     export type {
+      ApplicationDocument,
+      ApplicationDocumentData,
+      HomepageDocument,
+      HomepageDocumentData,
+      HomepageDocumentDataSlicesSlice,
       JobOpeningDocument,
       JobOpeningDocumentData,
+      JobOpeningDocumentDataTechnologiesItem,
       PageDocument,
       PageDocumentData,
       PageDocumentDataSlicesSlice,
       AllDocumentTypes,
+      AllOpportunitiesSlice,
+      AllOpportunitiesSliceDefaultPrimary,
+      AllOpportunitiesSliceVariation,
+      AllOpportunitiesSliceDefault,
       LastOportunitiesSlice,
       LastOportunitiesSliceDefaultPrimary,
       LastOportunitiesSliceVariation,
       LastOportunitiesSliceDefault,
+      ProfileOpotunitiesAndSavesSlice,
+      ProfileOpotunitiesAndSavesSliceDefaultPrimary,
+      ProfileOpotunitiesAndSavesSliceVariation,
+      ProfileOpotunitiesAndSavesSliceDefault,
     };
   }
 }

@@ -1,6 +1,9 @@
 {
   "format": "page",
   "id": "page",
+  "label": "page",
+  "repeatable": true,
+  "status": true,
   "json": {
     "Main": {
       "uid": {
@@ -10,8 +13,13 @@
         }
       },
       "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "profile_opotunities_and_saves": {
+              "type": "SharedSlice"
+            },
             "last_oportunities": {
               "type": "SharedSlice"
             },
@@ -19,9 +27,7 @@
               "type": "SharedSlice"
             }
           }
-        },
-        "fieldset": "Slice Zone",
-        "type": "Slices"
+        }
       }
     },
     "SEO & Metadata": {
@@ -51,8 +57,5 @@
         "type": "Image"
       }
     }
-  },
-  "label": "page",
-  "repeatable": true,
-  "status": true
+  }
 }
