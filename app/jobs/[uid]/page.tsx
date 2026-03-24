@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PrismicRichText } from "@prismicio/react";
 import Link from "next/link";
 import SectionTitle from "@/app/components/SectionTitle";
+import ApplyForm from "./ApplyForm";
 
 export default async function JobPage({
   params,
@@ -57,22 +58,17 @@ export default async function JobPage({
         <PrismicRichText field={job.data.description} />
       </div>
 
-      <form className="flex flex-col gap-4">
-        <textarea
-          name="message"
-          placeholder="Postuler à cette offre ..."
-          className="w-full resize-none rounded border border-zinc-300 bg-white p-4 text-sm text-blue placeholder:text-blue/60 focus:border-blue focus:outline-none"
-          rows={5}
-        />
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            className="rounded bg-blue px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue/90"
-          >
-            Envoyer
-          </button>
-        </div>
-      </form>
+      <ApplyForm
+        jobUid={job.uid!}
+        jobTitle={job.data.title || "Offre"}
+        jobDate={job.data.date || ""}
+        technologies={
+          (job.data.technologies ?? [])
+            .filter((t) => t.technology)
+            .map((t) => t.technology!)
+            .join(", ")
+        }
+      />
     </>
   );
 }
