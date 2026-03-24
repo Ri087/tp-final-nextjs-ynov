@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import SaveButton from "@/app/components/SaveButton";
 
 type JobCardProps = {
   uid: string;
@@ -22,7 +22,7 @@ export default function JobCard({ uid, title, date, technologies, description }:
     >
       <div className="flex items-start justify-between gap-4">
         <h3 className="text-base font-bold text-zinc-900">{title}</h3>
-        <Image src="/save.svg" alt="" width={20} height={20} className="shrink-0 mt-0.5" />
+        <SaveButton uid={uid} />
       </div>
       {date && (
         <div className="mt-2 flex items-center gap-1.5">
